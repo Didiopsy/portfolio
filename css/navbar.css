@@ -1,72 +1,140 @@
 /* ============================================
    NAVBAR
    ============================================ */
-header {
+.site-header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
-  transition: background var(--transition), backdrop-filter var(--transition);
+  border-bottom: 1px solid transparent;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    backdrop-filter var(--transition);
 }
+
+/* Voile sombre discret : garde le menu lisible devant les branches */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -40px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 17, 21, 0.75), rgba(11, 17, 21, 0));
+  transition: opacity var(--transition);
+}
+
+.site-header.scrolled::before {
+  opacity: 0;
+}
+
 /* État par défaut : navbar transparente */
 #navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  max-width: calc(var(--container) + 16%);
+  margin-inline: auto;
   padding: 0 8%;
-  height: 70px;
+  height: 72px;
 }
-header.scrolled {
-  background: rgba(13, 13, 13, 0.85);
-  backdrop-filter: blur(20px);
-  /* backdrop-filter : flou sur ce qui est DERRIÈRE l'élément */
-  border-bottom: 1px solid var(--border);
+
+/* Après scroll : verre dépoli sombre */
+.site-header.scrolled {
+  background: rgba(11, 17, 21, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom-color: var(--border);
 }
+
 /* Logo */
 .nav-logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--text);
   text-decoration: none;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em;
 }
+
+.nav-logo span {
+  color: var(--accent);
+}
+
 /* Liens de navigation */
 .nav-links {
   display: flex;
   gap: 40px;
   list-style: none;
 }
+
 .nav-links a {
+  position: relative;
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   transition: color var(--transition);
-  position: relative;
 }
-/* Ligne animée sous les liens au hover */
+
+/* Ligne animée sous les liens */
 .nav-links a::after {
-  content: '';
+  content: "";
   position: absolute;
-  bottom: -4px;
+  bottom: -6px;
   left: 0;
-  width: 0;
-  height: 2px;
+  width: 100%;
+  height: 1px;
   background: var(--accent);
-  transition: width var(--transition);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition);
 }
-.nav-links a:hover {
+
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--text);
 }
-.nav-links a:hover::after {
-  width: 100%;
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
+
+/* Bouton hamburger (affiché en mobile) */
 .nav-toggle {
   display: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
   background: none;
-  border: none;
-  color: var(--text);
-  font-size: 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
   cursor: pointer;
+}
+
+.nav-toggle span {
+  position: absolute;
+  left: 11px;
+  width: 16px;
+  height: 1.5px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform var(--transition), top var(--transition);
+}
+
+.nav-toggle span:first-child { top: 15px; }
+.nav-toggle span:last-child  { top: 22px; }
+
+.nav-toggle[aria-expanded="true"] span:first-child {
+  top: 18.5px;
+  transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:last-child {
+  top: 18.5px;
+  transform: rotate(-45deg);
 }

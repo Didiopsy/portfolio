@@ -5,94 +5,184 @@
   padding: var(--section-padding);
 }
 
-/* Grid responsive automatique — SANS media query */
+/* Grid responsive automatique — sans media query */
 #projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 28px;
 }
 
 /* Card projet */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  /* overflow: hidden : le contenu qui dépasse la card
-     est coupé — important pour l'image en haut */
-  transition: transform var(--transition), border-color var(--transition);
   display: flex;
   flex-direction: column;
-  /* flex-direction: column : empile image + contenu verticalement
-     ET permet au .card-body de grandir pour remplir la card */
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(30, 42, 48, 0.6), rgba(16, 24, 29, 0.7));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    opacity 0.9s var(--ease) var(--delay, 0s);
 }
 
 .card:hover {
   transform: translateY(-6px);
-  border-color: var(--accent);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow), 0 0 40px -20px rgba(var(--accent-rgb), 0.4);
 }
 
 /* Image de la card */
-.card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  /* object-fit: cover : l'image remplit l'espace
-     sans se déformer — comme background-size: cover
-     mais pour les balises <img> */
-  display: block;
+.card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-solid);
 }
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.85) brightness(0.92);
+  transition: transform 0.8s var(--ease), filter var(--transition);
+}
+
+/* Voile de brume en bas de l'image */
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(180deg, transparent, rgba(16, 24, 29, 0.85));
+  pointer-events: none;
+}
+
+.card:hover .card-media img {
+  transform: scale(1.05);
+  filter: saturate(1) brightness(1);
+}
+
 /* Corps de la card */
 .card-body {
-  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   flex: 1;
-  /* flex: 1 : prend tout l'espace vertical restant
-     Ainsi toutes les cards ont la même hauteur
-     même si le texte est plus court */
+  padding: 24px 26px 26px;
 }
+
 .card-body h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
+
 .card-body p {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
   flex: 1;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
 }
+
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
+
 .tags span {
-  background: var(--surface-2);
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
   padding: 4px 12px;
-  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  background: var(--surface-2);
   border: 1px solid var(--border);
+  border-radius: 999px;
 }
+
 .card-links {
   display: flex;
+  align-items: center;
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
 }
+
 .card-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   color: var(--text-muted);
   transition: color var(--transition);
 }
+
 .card-links a:hover {
   color: var(--text);
 }
+
+.card-links svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--transition);
+}
+
 .card-links .btn-demo {
-  color: var(--accent);
   margin-left: auto;
+  color: var(--accent);
+}
+
+.card-links .btn-demo:hover {
+  color: var(--accent-strong);
+}
+
+.card-links .btn-demo:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Capture affichée en entier (ex. logo sur fond blanc) */
+.card-media.is-contain {
+  background: #fff;
+}
+.card-media.is-contain img {
+  object-fit: contain;
+  padding: 8% 10%;
+}
+
+/* Captures de sites : on garde le haut de la page */
+.card-media img {
+  object-position: top center;
+}
+
+/* Pastille d'état du projet (Livré, En cours, Maquette) */
+.card-status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  padding: 4px 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-strong);
+  background: rgba(11, 17, 21, 0.7);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }

@@ -4,24 +4,29 @@
   <!-- Métadonnées -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio de Adan Hamitouche, développeur web passionné.">
-  <meta property="og:title"       content="Adan Hamitouche — Développeur Web">
-  <meta property="og:description" content="Portfolio d'Adan Hamitouche, développeur web basé à Marseille.">
+  <meta name="description" content="Adan Hamitouche, développeur web freelance à Marseille — HelStudio. Création de sites sur mesure.">
+  <meta name="theme-color" content="#0b1115">
+  <meta property="og:title"       content="Adan Hamitouche — Développeur Web freelance · HelStudio">
+  <meta property="og:description" content="Développeur web freelance basé à Marseille. HelStudio crée des sites sur mesure.">
   <meta property="og:url"         content="https://adan-hamitouche.vercel.app">
   <meta property="og:type"        content="website">
-  <!-- Icon TEMPORAIRE -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{ }</text></svg>">
-  <title>Adan Hamitouche — Développeur Web</title>
+  <!-- Icône : un petit sapin -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1115'/><path d='M16 4 L21 12 H19 L24 19 H21 L26 27 H6 L11 19 H8 L13 12 H11 Z' fill='%23c3dbe3'/></svg>">
+  <title>Adan Hamitouche — Développeur Web freelance · HelStudio</title>
+
+  <!-- Signale au CSS que JS est actif (évite de cacher le contenu si JS est désactivé) -->
+  <script>document.documentElement.classList.add("js");</script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- CSS -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/branches.css">
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/skills.css">
   <link rel="stylesheet" href="css/projects.css">
@@ -30,19 +35,22 @@
 </head>
 
 <body>
+  <!-- Chute de neige sur toute la page (dessinée par js/forest.js) -->
+  <canvas class="snowfall" aria-hidden="true"></canvas>
+
   <!-- ===================== NAVIGATION ===================== -->
 
-  <header>
-    <nav id="navbar">
-      <a href="#hero" class="nav-logo">AH</a>
-      <ul class="nav-links">
+  <header class="site-header">
+    <nav id="navbar" aria-label="Navigation principale">
+      <a href="#hero" class="nav-logo" aria-label="Retour en haut">AH<span>.</span></a>
+      <ul class="nav-links" id="nav-links">
         <li><a href="#about">À propos</a></li>
         <li><a href="#skills">Compétences</a></li>
         <li><a href="#projects">Projets</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button class="nav-toggle" aria-label="Ouvrir le menu">
-        ☰
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
       </button>
     </nav>
   </header>
@@ -52,46 +60,75 @@
 
     <!-- ── SECTION HERO ── -->
     <section id="hero">
+
+      <!-- Décor : ciel, lune, brume, branches enneigées (générées en JS) -->
+      <div class="hero-scene" aria-hidden="true">
+        <div class="hero-sky"></div>
+        <div class="hero-moon"></div>
+        <div class="fog fog-1" data-depth="0.2"></div>
+        <div class="fog fog-2" data-depth="0.35"></div>
+        <div class="fog fog-3"></div>
+      </div>
+
       <div class="hero-content">
+        <p class="hero-status">
+          <span class="status-dot"></span>
+          <span>
+            Disponible pour
+            <!-- Mots qui défilent (js/main.js) ; les lecteurs d'écran lisent la phrase fixe .sr-only -->
+            <span class="status-rotator" aria-hidden="true"
+                  data-words="une mission|un projet web|un site vitrine|une refonte|une collaboration"><span class="status-word">une mission</span></span>
+            <span class="sr-only">une mission ou un projet web</span>
+          </span>
+        </p>
         <p class="hero-intro">Bonjour, je suis</p>
         <h1 class="hero-name">Adan Hamitouche</h1>
-        <h2 class="hero-title">Développeur Web</h2>
+        <h2 class="hero-title">Développeur Web <span>· Marseille</span></h2>
         <p class="hero-desc">
           Passionné par le code propre et les interfaces modernes.
-          À la recherche d'une alternance en développement web.
+          Développeur web freelance chez HelStudio, je crée des sites sur mesure.
         </p>
 
         <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">Voir mes projets</a>
-          <a href="assets/cv/Hamitouche_Adan.pdf" class="btn btn-secondary" target="_blank">
-            Télécharger mon CV
+          <a href="#projects" class="btn btn-primary">
+            Voir mes projets
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
+          <a href="#contact" class="btn btn-secondary">Me contacter</a>
         </div>
-
       </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Défiler vers la section À propos">
+        <span>Défiler</span>
+        <span class="scroll-line"></span>
+      </a>
     </section>
+
     <!-- ── SECTION À PROPOS ── -->
-
     <section id="about">
-      <h2 class="section-title reveal">À propos</h2>
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Parcours</p>
+        <h2 class="section-title">À propos</h2>
+      </div>
 
-      <div class="about-content reveal">
+      <div class="about-content">
         <div class="about-text reveal">
-          <p>
-            Développeur web,
-            j'ai une solide base en programmation système
-            acquise en C, que j'applique aujourd'hui
-            au développement web.
+          <p class="about-lead">
+            Développeur web, j'ai une solide base en programmation système
+            acquise en C, que j'applique aujourd'hui au développement web.
           </p>
           <p>
-            Je cherche à rejoindre une formation bac+5 en
-            développement d'applications web pour approfondir
-            mes compétences.
+            J'ai créé HelStudio, ma micro-entreprise, pour accompagner
+            les clients dans leurs projets web.
           </p>
         </div>
 
-        <div class="about-info">
+        <div class="about-info reveal">
           <ul class="info-list">
+            <li>
+              <span class="info-label">Entreprise</span>
+              <span class="info-value">HelStudio</span>
+            </li>
             <li>
               <span class="info-label">Formation</span>
               <span class="info-value">Développeur Web Autodidacte</span>
@@ -102,11 +139,11 @@
             </li>
             <li>
               <span class="info-label">Disponibilité</span>
-              <span class="info-value">Immédiate</span>
+              <span class="info-value info-available">Immédiate</span>
             </li>
             <li>
               <span class="info-label">GitHub</span>
-              <a href="https://github.com/Didiopsy" target="_blank">
+              <a href="https://github.com/Didiopsy" target="_blank" rel="noopener">
                 github.com/Didiopsy
               </a>
             </li>
@@ -114,10 +151,13 @@
         </div>
       </div>
     </section>
-    <!-- ── SECTION COMPÉTENCES ── -->
 
+    <!-- ── SECTION COMPÉTENCES ── -->
     <section id="skills">
-      <h2 class="section-title reveal">Compétences</h2>
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Savoir-faire</p>
+        <h2 class="section-title">Compétences</h2>
+      </div>
 
       <div class="skills-grid">
 
@@ -127,72 +167,87 @@
             <li>HTML5 sémantique</li>
             <li>CSS3 / Flexbox / Grid</li>
             <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>Tailwind CSS</li>
           </ul>
         </div>
 
-        <div class="skill-category reveal">
-          <h3>Systèmes & Outils</h3>
+        <div class="skill-category reveal" style="--delay: 0.1s">
+          <h3>Systèmes &amp; Outils</h3>
           <ul>
             <li>C</li>
             <li>Rust</li>
+            <li>Node.js</li>
             <li>Git / GitHub</li>
             <li>Linux / Terminal</li>
           </ul>
         </div>
 
-        <div class="skill-category reveal">
+        <div class="skill-category reveal" style="--delay: 0.2s">
           <h3>En apprentissage</h3>
           <ul>
             <li>CSS avancé</li>
-            <li>JS DOM manipulation</li>
+            <li>Manipulation du DOM en JS</li>
             <li>Responsive design</li>
           </ul>
         </div>
 
       </div>
     </section>
+
     <!-- ── SECTION PROJETS ── -->
-
     <section id="projects">
-      <h2 class="section-title reveal">Projets</h2>
-      <div id="projects-grid" class="reveal">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Réalisations</p>
+        <h2 class="section-title">Projets</h2>
       </div>
+      <div id="projects-grid"></div>
     </section>
+
     <!-- ── SECTION CONTACT ── -->
-
     <section id="contact">
-      <h2 class="section-title">Contact</h2>
-
-      <div class="contact-content">
+      <div class="contact-panel reveal">
+        <p class="section-eyebrow">Contact</p>
+        <h2 class="section-title">Travaillons ensemble</h2>
         <p class="contact-desc">
-          Tu as un projet, une opportunité d'alternance,
+          Tu as un projet, une mission à confier,
           ou juste envie d'échanger ? Écris-moi.
         </p>
 
         <div class="contact-links">
           <a href="mailto:adan.hamitouche@gmail.com" class="contact-link">
-            ✉ adan.hamitouche@gmail.com
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <span class="contact-text">
+              <span class="contact-label">E-mail</span>
+              <span class="contact-value">adan.hamitouche@gmail.com</span>
+            </span>
           </a>
-          <a href="https://github.com/Didiopsy" target="_blank" class="contact-link">
-            ⌥ GitHub
-          </a>
-          <a href="https://linkedin.com/in/adan-hamitouche-6497142b6" target="_blank" class="contact-link">
-            in LinkedIn
+          <a href="https://github.com/Didiopsy" target="_blank" rel="noopener" class="contact-link">
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            </span>
+            <span class="contact-text">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">Didiopsy</span>
+            </span>
           </a>
         </div>
       </div>
-
     </section>
 
   </main>
   <!-- ===================== PIED DE PAGE ===================== -->
 
   <footer>
-    <p>Fait par Adan Hamitouche — 2026</p>
+    <p>© <span id="year">2026</span> HelStudio — Adan Hamitouche</p>
   </footer>
-<!-- le HTML est construit avant que JS s'exécute -->
 
+  <!-- le HTML est construit avant que JS s'exécute -->
   <script src="js/projects.js"></script>
+  <script src="js/forest.js"></script>
   <script src="js/animations.js"></script>
   <script src="js/main.js"></script>
 

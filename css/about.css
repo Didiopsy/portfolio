@@ -7,7 +7,7 @@
 
 .about-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.2fr 1fr;
   gap: 80px;
   align-items: start;
 }
@@ -15,7 +15,7 @@
 .about-text {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 .about-text p {
@@ -24,38 +24,78 @@
   line-height: 1.8;
 }
 
+.about-text .about-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* Fiche d'infos en verre dépoli */
+.about-info {
+  padding: 8px 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
 .info-list {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
 }
 
 .info-list li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 0;
+  gap: 16px;
+  padding: 20px 0;
   border-bottom: 1px solid var(--border);
   font-size: 0.95rem;
 }
 
+.info-list li:last-child {
+  border-bottom: none;
+}
+
 .info-label {
-  color: var(--text-muted);
+  color: var(--text-subtle);
+  font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .info-value {
   color: var(--text);
+  text-align: right;
+}
+
+.info-available {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-available::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--glow);
+  box-shadow: 0 0 10px var(--glow);
 }
 
 .info-list a {
   color: var(--accent);
   text-decoration: none;
-  font-weight: 600;
-  transition: opacity var(--transition);
+  font-weight: 500;
+  transition: color var(--transition);
 }
 
 .info-list a:hover {
-  opacity: 0.7;
+  color: var(--accent-strong);
 }

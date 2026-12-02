@@ -1,0 +1,90 @@
+/* ============================================
+   BRANCHES DE SAPIN ENNEIGÉES
+   Les <svg class="branch"> sont générés par js/forest.js
+   ============================================ */
+.branch {
+  position: absolute;
+  height: auto;
+  max-width: none !important;
+  pointer-events: none;
+  overflow: visible;
+  will-change: transform;
+  /* Balancement au vent (l'origine est le point d'attache, posée en JS) */
+  animation: sway var(--sway-duration, 9s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+
+  /* Palette par défaut (plan intermédiaire) */
+  --stem:          #1c1f1e;
+  --needle-light:  #2f4241;   /* dessus, éclairé par la lune */
+  --needle-dark:   #142023;   /* dessous, dans l'ombre */
+  --snow:          #a9b9c1;
+  --snow-light:    #dbe5ea;
+  --snow-shadow:   rgba(4, 8, 10, 0.4);
+  --frost:         #dfe9ee;
+}
+
+.branch.from-left  { left: -1%; }
+.branch.from-right { right: -1%; }
+
+.branch .stem           { fill: var(--stem); }
+.branch .needles-top,
+.branch .needles-bottom {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.branch .needles-top    { stroke: var(--needle-light); }
+.branch .needles-bottom { stroke: var(--needle-dark); }
+.branch .frost          { fill: var(--frost); opacity: 0.55; }
+.branch .snow-shadow    { fill: var(--snow-shadow); }
+.branch .snow           { fill: var(--snow); }
+.branch .snow-light     { fill: var(--snow-light); }
+
+/* Plans de profondeur : plus c'est loin, plus c'est pâle et noyé dans la brume */
+.branch.plane-far {
+  --stem:         #2c3a3e;
+  --needle-light: #3c4e52;
+  --needle-dark:  #2a383c;
+  --snow:         #6f8089;
+  --snow-light:   #8796a0;
+  --snow-shadow:  rgba(20, 30, 35, 0.25);
+  opacity: 0.6;
+  filter: blur(1.5px);
+}
+
+/* Plan proche : plus sombre et contrasté */
+.branch.plane-near {
+  --stem:         #121516;
+  --needle-light: #243535;
+  --needle-dark:  #0e171a;
+}
+
+/* Premier plan : très sombre et flou, effet de profondeur de champ */
+.branch.plane-front {
+  --stem:         #06090b;
+  --needle-light: #111b1d;
+  --needle-dark:  #070c0e;
+  --snow:         #2c363b;
+  --snow-light:   #3a464c;
+  --frost:        #2c363b;
+  filter: blur(3.5px);
+}
+
+@keyframes sway {
+  from { transform: rotate(-0.8deg); }
+  to   { transform: rotate(0.7deg); }
+}
+
+/* Branches qui débordent des bords des sections */
+main > section:not(#hero) {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-branch {
+  z-index: -1;
+}
+
+/* Discrètes derrière le contenu pour garder le texte lisible */
+.section-branch.plane-far  { opacity: 0.3; }
+.section-branch.plane-mid  { opacity: 0.45; }
+.section-branch.plane-near { opacity: 0.55; }

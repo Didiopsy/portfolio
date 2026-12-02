@@ -4,51 +4,89 @@
 #skills {
   padding: var(--section-padding);
 }
+
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
+
 .skill-category {
-  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+  padding: 36px 32px;
+  background: linear-gradient(180deg, rgba(30, 42, 48, 0.6), rgba(16, 24, 29, 0.6));
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 32px;
-  transition: border-color var(--transition), transform var(--transition);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition),
+    opacity 0.9s var(--ease) var(--delay, 0s);
 }
+
+/* Halo de brume qui apparaît au survol */
+.skill-category::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 80%;
+  background: radial-gradient(ellipse at center, rgba(var(--accent-rgb), 0.12), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
 .skill-category:hover {
-  border-color: var(--accent);
+  border-color: var(--border-strong);
   transform: translateY(-4px);
+  box-shadow: var(--shadow);
 }
+
+.skill-category:hover::before {
+  opacity: 1;
+}
+
 .skill-category h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-  padding-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 24px;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
 }
+
 .skill-category ul {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
+
 .skill-category li {
+  position: relative;
+  padding-left: 22px;
   color: var(--text-muted);
   font-size: 0.95rem;
-  padding-left: 16px;
-  position: relative;
   transition: color var(--transition);
 }
+
+/* Petite feuille en guise de puce */
 .skill-category li::before {
-  content: '—';
+  content: "";
   position: absolute;
   left: 0;
-  color: var(--accent);
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 0 60% 0 60%;
+  opacity: 0.8;
 }
+
 .skill-category li:hover {
   color: var(--text);
 }

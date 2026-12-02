@@ -2,47 +2,267 @@
    HERO
    ============================================ */
 #hero {
+  position: relative;
+  isolation: isolate; /* le décor (z-index négatif) reste dans le hero */
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
   min-height: 100vh;
-  padding: 0 8%;
-  padding-top: 70px;
+  min-height: 100svh;
+  padding: 120px 8% 200px;
+}
+
+/* ── Décor ─────────────────────────────────── */
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 78% 22%, rgba(var(--mist-rgb), 0.22), transparent 70%),
+    linear-gradient(180deg, #1b2830 0%, #121c22 45%, var(--bg) 100%);
+}
+
+.hero-moon {
+  position: absolute;
+  top: 14%;
+  right: 16%;
+  width: clamp(90px, 12vw, 170px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 40%, #eef2e6 0%, #d5dfcf 45%, rgba(213, 223, 207, 0) 72%);
+  opacity: 0.38;
+  filter: blur(1.5px);
+  box-shadow: 0 0 120px 40px rgba(var(--mist-rgb), 0.08);
+}
+
+/* Bancs de brume qui dérivent lentement */
+.fog {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 18% 50% at 12% 50%, rgba(var(--mist-rgb), 0.16), transparent 70%),
+    radial-gradient(ellipse 22% 45% at 38% 60%, rgba(var(--mist-rgb), 0.17), transparent 70%),
+    radial-gradient(ellipse 16% 55% at 62% 45%, rgba(var(--mist-rgb), 0.2), transparent 70%),
+    radial-gradient(ellipse 24% 40% at 88% 55%, rgba(var(--mist-rgb), 0.16), transparent 70%);
+  filter: blur(8px);
+  animation: fog-drift 70s ease-in-out infinite alternate;
+}
+
+.fog-1 { bottom: 28%; height: 34%; opacity: 0.9; }
+.fog-2 { bottom: 12%; height: 30%; animation-duration: 55s; animation-direction: alternate-reverse; }
+.fog-3 {
+  bottom: -6%;
+  height: 26%;
+  opacity: 0.7;
+  animation-duration: 45s;
+}
+
+@keyframes fog-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(25%); }
+}
+
+/* Fondu vers la couleur de la page en bas du hero */
+.hero-scene::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18%;
+  background: linear-gradient(180deg, transparent, var(--bg));
+}
+
+/* ── Contenu ───────────────────────────────── */
+.hero-content {
+  position: relative;
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  text-shadow: 0 2px 30px rgba(11, 17, 21, 0.6);
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 12px;
+  margin-bottom: 36px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent-strong);
+  background: rgba(11, 17, 21, 0.45);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-shadow: none;
+}
+
+/* Mot qui défile dans la pastille de disponibilité */
+.status-rotator {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+  color: var(--text);
+  font-weight: 600;
+  transition: width 0.45s var(--ease);
+}
+
+.status-word {
+  display: inline-block;
+  transition: transform 0.45s var(--ease), opacity 0.45s var(--ease);
+}
+
+.status-word.is-leaving {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.status-word.is-entering {
+  transform: translateY(100%);
+  opacity: 0;
+  transition: none;
+}
+
+.status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--glow);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--glow);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  from { transform: scale(1);   opacity: 0.7; }
+  to   { transform: scale(3.2); opacity: 0; }
 }
 
 .hero-intro {
   color: var(--accent);
-  font-size: 1.1rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 2px;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .hero-name {
-  font-size: clamp(3rem, 8vw, 7rem);
-  font-weight: 800;
-  line-height: 1.05;
-  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 72;
+  margin-bottom: 20px;
+  background: linear-gradient(180deg, #f2f6f1 30%, #aebfc6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
 }
 
 .hero-title {
-  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
   font-weight: 400;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.hero-title span {
   color: var(--text-muted);
-  margin-bottom: 32px;
 }
 
 .hero-desc {
-  max-width: 500px;
+  max-width: 480px;
   color: var(--text-muted);
-  font-size: 1.1rem;
-  margin-bottom: 48px;
+  font-size: 1.05rem;
+  margin-bottom: 44px;
 }
 
 .hero-cta {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
+}
+
+/* Apparition en cascade au chargement */
+.hero-content > * {
+  animation: rise 1.1s var(--ease) both;
+}
+.hero-content > :nth-child(2) { animation-delay: 0.1s; }
+.hero-content > :nth-child(3) { animation-delay: 0.2s; }
+.hero-content > :nth-child(4) { animation-delay: 0.3s; }
+.hero-content > :nth-child(5) { animation-delay: 0.4s; }
+.hero-content > :nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Indicateur de scroll */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.scroll-cue:hover {
+  color: var(--text);
+}
+
+.scroll-line {
+  position: relative;
+  width: 1px;
+  height: 48px;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -50%;
+  width: 100%;
+  height: 50%;
+  background: var(--accent);
+  animation: scroll-line 2.2s var(--ease) infinite;
+}
+
+@keyframes scroll-line {
+  to { top: 100%; }
 }
